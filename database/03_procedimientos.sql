@@ -425,7 +425,9 @@ BEGIN
             SELECT 
                 1 AS resultado,
                 @id_usuario AS id_usuario,
-                @rol AS rol;
+                @rol AS rol,
+                (SELECT id_estudiante FROM usuarios WHERE id_usuario = @id_usuario) AS id_estudiante,
+                (SELECT id_docente FROM usuarios WHERE id_usuario = @id_usuario) AS id_docente;
         END
         ELSE
         BEGIN
